@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herramientas del mercado — ¿Cuánto cuesta tu vehículo en La Habana?</title>
+<meta name="description" content="Calcula si te conviene importar tu vehículo, comprueba si un precio es justo y descubre tu perfil de comprador. Con precios reales de Revolico.">
+<style>
+:root {
+  --azul-profundo: #1F4E79;
+  --azul-medio: #2E5A88;
+  --dorado: #C89933;
+  --dorado-claro: #E5B85C;
+  --dorado-texto: #8A6516;
+  --crema: #FDFBF7;
+  --texto: #1A1A1A;
+  --gris-label: #6B7280;
+  --borde: #E5E7EB;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--crema);
+  background-image:
+    radial-gradient(ellipse 62% 44% at 6% -4%, rgba(200, 153, 51, 0.20), rgba(200, 153, 51, 0) 70%),
+    radial-gradient(ellipse 56% 40% at 98% 16%, rgba(31, 78, 121, 0.12), rgba(31, 78, 121, 0) 72%),
+    radial-gradient(ellipse 78% 52% at 50% 112%, rgba(200, 153, 51, 0.13), rgba(200, 153, 51, 0) 72%),
+    radial-gradient(ellipse 92% 76% at 50% 46%, rgba(255, 255, 255, 0) 54%, rgba(31, 78, 121, 0.055) 100%),
+    linear-gradient(180deg, #EAF1F7 0%, #F8F0DC 30%, #FDFBF7 62%, #F7EFDD 100%);
+  background-attachment: fixed;
+  color: var(--texto);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.55;
+}
+::selection { background: var(--dorado-claro); color: var(--texto); }
+a { color: var(--azul-profundo); }
+button { font-family: var(--sans); cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--dorado); outline-offset: 3px; border-radius: 4px; }
+
+.contenedor { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
+.pantalla[hidden] { display: none !important; }
+
+/* ---------- Marca superior ---------- */
+.marca {
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px 2px 18px;
+}
+.marca-punto { width: 12px; height: 12px; border-radius: 50%; background: var(--dorado); flex: none; }
+.marca-nombre { font-weight: 700; color: var(--azul-profundo); font-size: 16px; letter-spacing: 0.01em; }
+
+/* ---------- Bienvenida ---------- */
+.bienvenida {
+  background-color: var(--azul-profundo);
+  background-image:
+    radial-gradient(circle at 16% 0%, rgba(229, 184, 92, 0.30), rgba(229, 184, 92, 0) 44%),
+    linear-gradient(145deg, #2E5A88 0%, var(--azul-profundo) 52%, #183F63 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+  color: #FFFFFF;
+  padding: 40px 26px 34px;
+  text-align: center;
+  box-shadow:
+    0 24px 48px rgba(31, 78, 121, 0.30),
+    0 6px 16px rgba(31, 78, 121, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.bienvenida h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.bienvenida h1 .dorado { color: var(--dorado-claro); }
+.bienvenida-sub { margin: 14px auto 0; max-width: 480px; color: rgba(255,255,255,0.9); font-size: 16.5px; }
+.beneficios { list-style: none; margin: 26px auto 4px; padding: 0; max-width: 520px; text-align: left; display: flex; flex-direction: column; gap: 12px; }
+.beneficios li {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 14px;
+  padding: 13px 16px;
+  display: flex; gap: 12px; align-items: flex-start;
+  font-size: 15.5px; line-height: 1.45;
+}
+.beneficios .num {
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--dorado); color: var(--azul-profundo);
+  font-weight: 800; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+}
+.beneficios strong { color: #FFFFFF; }
+.beneficios span { color: rgba(255,255,255,0.85); }
+
+/* ---------- Botones ---------- */
+.btn-grande {
+  display: inline-block;
+  margin-top: 26px;
+  background: var(--dorado);
+  color: var(--azul-profundo);
+  border: none;
+  border-radius: 999px;
+  padding: 16px 38px;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(200, 153, 51, 0.4);
+}
+.btn-grande:active { transform: scale(0.98); }
+.btn-siguiente {
+  background: var(--azul-profundo); color: #FFFFFF; border: none;
+  border-radius: 999px; padding: 14px 28px;
+  font-size: 16.5px; font-weight: 700;
+}
+.btn-anterior {
+  background: transparent; color: var(--azul-profundo);
+  border: 2px solid var(--azul-profundo);
+  border-radius: 999px; padding: 12px 24px;
+  font-size: 16.5px; font-weight: 700;
+}
+.btn-saltar {
+  background: none; border: none; color: #4B5563;
+  font-size: 14.5px; font-weight: 600; text-decoration: underline;
+  text-underline-offset: 3px; padding: 6px 4px;
+}
+.btn-compartir {
+  background: var(--dorado); color: var(--azul-profundo); border: none;
+  border-radius: 999px; padding: 15px 32px;
+  font-size: 17px; font-weight: 800; width: 100%;
+}
+.btn-sitio {
+  display: block; text-align: center; text-decoration: none;
+  background: var(--azul-profundo); color: #FFFFFF;
+  border-radius: 999px; padding: 15px 32px;
+  font-size: 17px; font-weight: 700; width: 100%;
+}
+.btn-reiniciar {
+  background: none; border: none; color: var(--gris-label);
+  font-size: 15px; font-weight: 600; text-decoration: underline;
+  text-underline-offset: 3px; padding: 10px;
+}
+
+/* ---------- Pantallas de herramienta ---------- */
+.progreso { padding: 2px 2px 14px; }
+.progreso-fila { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.progreso-texto { font-size: 13.5px; font-weight: 700; color: var(--azul-profundo); letter-spacing: 0.04em; text-transform: uppercase; }
+.progreso-barra { height: 8px; background: #EDEBE4; border-radius: 999px; overflow: hidden; }
+.progreso-relleno { height: 100%; background: var(--dorado); border-radius: 999px; }
+.tarjeta-pantalla {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFEFA 100%);
+  border: 1px solid rgba(200, 153, 51, 0.18);
+  border-radius: 20px;
+  box-shadow:
+    0 24px 48px rgba(31, 78, 121, 0.16),
+    0 6px 16px rgba(31, 78, 121, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(31, 78, 121, 0.04);
+  padding: 28px 22px 24px;
+}
+.tarjeta-pantalla h2 {
+  margin: 0 0 6px;
+  color: var(--azul-profundo);
+  font-size: 26px; line-height: 1.25; font-weight: 800;
+  text-wrap: balance;
+}
+.pantalla-sub { margin: 0 0 4px; color: var(--gris-label); font-size: 15.5px; }
+.tarjeta-pantalla .tool-card, .tarjeta-pantalla .tool-card-2, .tarjeta-pantalla .tool-card-3 { border: none; padding: 6px 0 0; margin-top: 10px; }
+.chart-caption { display: none; }
+.nav-pasos {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin-top: 22px;
+}
+.nav-pasos[hidden] { display: none !important; }
+
+/* ---------- Bienvenida: herramientas clicables ---------- */
+.beneficios li { padding: 0; display: block; transition: background-color 0.15s ease, border-color 0.15s ease; }
+.beneficios li:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.32); }
+.beneficio-btn {
+  display: flex; gap: 12px; align-items: flex-start;
+  width: 100%; padding: 13px 16px;
+  background: none; border: none; border-radius: 14px;
+  font: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+.beneficio-flecha {
+  margin-left: auto; align-self: center; flex: none;
+  color: var(--dorado-claro); font-size: 24px; font-weight: 800; line-height: 1;
+}
+
+/* ---------- Enlace Inicio (cabecera) ---------- */
+.btn-inicio {
+  margin-left: auto;
+  background: none; border: none; padding: 6px 4px;
+  color: var(--azul-profundo); font-size: 14px; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* ---------- Cierre ---------- */
+.cierre-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFEFA 100%);
+  border: 1px solid rgba(200, 153, 51, 0.18);
+  border-radius: 20px;
+  box-shadow:
+    0 24px 48px rgba(31, 78, 121, 0.16),
+    0 6px 16px rgba(31, 78, 121, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(31, 78, 121, 0.04);
+  padding: 36px 24px 28px;
+  text-align: center;
+}
+.cierre-card h2 { margin: 0 0 8px; color: var(--azul-profundo); font-size: 27px; font-weight: 800; }
+.cierre-card p { margin: 0 auto 6px; max-width: 460px; color: var(--gris-label); font-size: 16px; }
+.cierre-acciones { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+.credito {
+  margin-top: 26px; text-align: center;
+  color: #4B5563; font-size: 12.5px; line-height: 1.5;
+}
+.compartir-aviso { min-height: 20px; margin-top: 10px; font-size: 14px; color: var(--azul-profundo); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .bienvenida { padding: 32px 20px 28px; }
+  .bienvenida h1 { font-size: 27px; }
+  .tarjeta-pantalla { padding: 22px 14px 18px; }
+  .tarjeta-pantalla h2 { font-size: 22.5px; }
+  .btn-siguiente, .btn-anterior { padding: 13px 20px; font-size: 15.5px; }
+}
+
+/* ---------- Tarjetas de herramientas (adaptado del Proyecto-ICD) ---------- */
+.chart { scroll-margin-top: 20px; }
+.chart-caption {
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--dorado);
+  color: var(--texto);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.tool-card { background: #FFFFFF; padding: 26px; border: 2px solid var(--azul-profundo); border-radius: 12px; margin-top: 22px; }
+.tool-intro { font-family: var(--sans); font-size: 15px; color: var(--gris-label); margin: 0 0 20px; }
+.tool-stack { display: flex; flex-direction: column; gap: 20px; margin-bottom: 25px; font-family: var(--sans); font-size: 15px; }
+.tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.tool-label-sm { font-weight: 600; color: var(--azul-profundo); display: block; margin-bottom: 5px; }
+.tool-accent { color: var(--dorado-texto); }
+.tool-range { width: 100%; cursor: pointer; accent-color: var(--azul-profundo); }
+.tool-select { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--borde); font-family: var(--sans); font-size: 16px; background: #fff; cursor: pointer; }
+.tool-result { text-align: center; padding: 25px; background: var(--crema); border-radius: 8px; border: 1px solid var(--borde); }
+.tool-result-title { margin: 0; font-family: var(--sans); font-size: 13px; color: var(--gris-label); text-transform: uppercase; letter-spacing: 0.05em; }
+.tool-result-value { margin: 10px 0 0; font-family: var(--serif); font-size: 46px; font-weight: 700; color: var(--azul-profundo); line-height: 1; }
+.tool-detail { margin: 10px auto 0; font-family: var(--sans); font-size: 14px; color: var(--gris-label); max-width: 550px; }
+.tool-card-2 { background: #FFFFFF; padding: 26px; margin-top: 22px; border: 2px solid var(--azul-profundo); border-radius: 12px; }
+.tool-intro-2 { font-family: var(--sans); font-size: 15px; color: var(--gris-label); margin: 0 0 25px; }
+.tool-field { margin-bottom: 25px; }
+.tool-label { font-family: var(--sans); font-weight: 600; font-size: 15px; color: var(--azul-profundo); display: block; margin-bottom: 8px; }
+.tool-select-2 { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--borde); font-family: var(--sans); font-size: 16px; color: var(--texto); background-color: #fff; cursor: pointer; }
+.tool-field-2 { margin-bottom: 30px; }
+.tool-label-inline { font-family: var(--sans); font-weight: 600; font-size: 15px; color: var(--azul-profundo); }
+.tool-range-2 { width: 100%; margin-top: 10px; cursor: pointer; accent-color: var(--azul-profundo); }
+.tool-row { display: flex; gap: 15px; flex-wrap: wrap; }
+.tool-mini { flex: 1; min-width: 150px; padding: 20px; background: var(--crema); border-radius: 8px; border: 1px solid var(--borde); text-align: center; }
+.tool-mini-title { margin: 0; font-family: var(--sans); font-size: 12px; color: var(--gris-label); text-transform: uppercase; }
+.tool-mini-value { margin: 10px 0 0; font-family: var(--serif); font-size: 32px; font-weight: 700; color: var(--azul-profundo); line-height: 1; }
+.tool-mini-note { margin: 5px 0 0; font-family: var(--sans); font-size: 11px; color: var(--gris-label); }
+.tool-mini-alt { flex: 1; min-width: 150px; padding: 20px; background: #F9F9F9; border-radius: 8px; border: 1px solid var(--borde); text-align: center; }
+.tool-mini-value-gris { margin: 10px 0 0; font-family: var(--serif); font-size: 32px; font-weight: 700; color: var(--gris-label); line-height: 1; }
+.tool-mini-destacado { flex: 1; min-width: 150px; padding: 20px; background: #EAF2F8; border-radius: 8px; border: 1px solid #D4E6F1; text-align: center; }
+.tool-mini-title-destacado { margin: 0; font-family: var(--sans); font-size: 12px; color: #1F4E79; text-transform: uppercase; font-weight: 600; }
+.tool-mini-value-destacado { margin: 10px 0 0; font-family: var(--serif); font-size: 32px; font-weight: 700; color: #186faf; line-height: 1; }
+.tool-mini-note-destacado { margin: 5px 0 0; font-family: var(--sans); font-size: 11px; color: #1F4E79; }
+.tool-note-center { margin: 20px 0 0; font-family: var(--sans); font-size: 12px; color: var(--gris-label); text-align: center; font-style: italic; }
+.tool-card-3 { background: #FFFFFF; padding: 26px; border: 2px solid var(--azul-profundo); border-radius: 12px; margin-top: 22px; }
+.tool-select-3 { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--borde); font-family: var(--sans); font-size: 16px; color: var(--texto); background-color: #fff; cursor: pointer; }
+.tool-stack-2 { display: flex; flex-direction: column; gap: 20px; margin-bottom: 30px; }
+.tool-range-3 { width: 100%; margin-top: 10px; cursor: pointer; accent-color: var(--azul-profundo); }
+.tool-note { margin: 10px 0 0; font-family: var(--sans); font-size: 12px; color: var(--gris-label); }
+
+/* ---------- Test por partes ---------- */
+.test-progreso { margin-bottom: 18px; font-family: var(--sans); }
+.test-progreso[hidden] { display: none !important; }
+.test-progreso-texto { display: block; font-size: 13px; font-weight: 700; color: var(--azul-profundo); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
+#test-progreso-relleno { transition: width 0.4s ease; }
+.test-paso[hidden] { display: none !important; }
+.test-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; }
+.test-nav-espacio { flex: 1; }
+.btn-test-siguiente { background: var(--azul-profundo); color: #FFFFFF; border: none; border-radius: 999px; padding: 12px 24px; font-size: 15.5px; font-weight: 700; }
+.btn-test-siguiente:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-test-anterior { background: transparent; color: var(--azul-profundo); border: 2px solid var(--azul-profundo); border-radius: 999px; padding: 10px 20px; font-size: 15.5px; font-weight: 700; }
+#esp-panel-resultado[hidden] { display: none !important; }
+#sub-perfil[hidden] { display: none !important; }
+#previo-test[hidden] { display: none !important; }
+.btn-reiniciar-test { margin-top: 16px; background: none; border: 2px solid var(--dorado); color: var(--dorado-texto); border-radius: 999px; padding: 10px 22px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: var(--sans); }
+
+/* ---------- Animaciones (ligeras, sin librerías) ---------- */
+@keyframes aparecerPantalla { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes crecerBarra { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes revelarResultado { 0% { opacity: 0; transform: scale(0.96) translateY(8px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes subirSuave { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.pantalla-activa > * { animation: aparecerPantalla 0.45s ease both; }
+.pantalla-activa .progreso-relleno { transform-origin: left; animation: crecerBarra 0.7s ease both; }
+.pantalla-activa .beneficios li { animation: subirSuave 0.5s ease both; }
+.pantalla-activa .beneficios li:nth-child(2) { animation-delay: 0.08s; }
+.pantalla-activa .beneficios li:nth-child(3) { animation-delay: 0.16s; }
+.pantalla-activa .tool-result, .pantalla-activa .tool-row { animation: revelarResultado 0.6s ease 0.15s both; }
+.pantalla-activa .cierre-acciones > * { animation: subirSuave 0.5s ease both; }
+.pantalla-activa .cierre-acciones > *:nth-child(2) { animation-delay: 0.08s; }
+.pantalla-activa .cierre-acciones > *:nth-child(3) { animation-delay: 0.16s; }
+.revelar { animation: revelarResultado 0.55s ease both; }
+button { transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease; }
+button:hover { transform: translateY(-1px); }
+button:active { transform: scale(0.97); }
+button:disabled:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+  <div class="marca"><span class="marca-punto"></span><span class="marca-nombre">Herramientas del mercado</span><button type="button" class="btn-inicio" data-ir="0">Inicio</button></div>
+
+  <!-- ===== PANTALLA 0 · BIENVENIDA ===== -->
+  <section class="pantalla" id="pantalla-inicio">
+    <div class="bienvenida">
+      <h1>Antes de comprar tu vehículo, <span class="dorado">haz tus cuentas</span></h1>
+      <p class="bienvenida-sub">¿Cuánto deberías pagar de verdad? Tres pruebas rápidas, con precios reales de Revolico, para que nadie te venda a ciegas:</p>
+      <ul class="beneficios">
+        <li><button type="button" class="beneficio-btn" data-ir="1"><span class="num">1</span><div><strong>Tu perfil de comprador</strong><br><span>Responde 10 preguntas y compárate con compradores reales de La Habana.</span></div><span class="beneficio-flecha" aria-hidden="true">›</span></button></li>
+        <li><button type="button" class="beneficio-btn" data-ir="2"><span class="num">2</span><div><strong>¿Es un precio justo?</strong><br><span>Ajusta potencia y autonomía y descubre cuánto debería costar tu vehículo.</span></div><span class="beneficio-flecha" aria-hidden="true">›</span></button></li>
+        <li><button type="button" class="beneficio-btn" data-ir="3"><span class="num">3</span><div><strong>¿Te conviene importar tu vehículo?</strong><br><span>Compara traerla de fuera contra comprarla aquí y mira cuánto te ahorras.</span></div><span class="beneficio-flecha" aria-hidden="true">›</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== PANTALLA 1 · TEST DE PERFIL ===== -->
+  <section class="pantalla" id="pantalla-perfil" hidden>
+    <div class="progreso">
+      <div class="progreso-fila">
+        <span class="progreso-texto">Paso 1 de 3</span>
+        <button type="button" class="btn-saltar" data-ir="2">Saltar esta</button>
+      </div>
+      <div class="progreso-barra"><div class="progreso-relleno" style="width:33%"></div></div>
+    </div>
+    <div class="tarjeta-pantalla">
+      <h2>El ADN del comprador habanero</h2>
+      <p class="pantalla-sub" id="sub-perfil">Todo empieza por ti: ¿qué tipo de comprador eres en este mercado? Responde 10 preguntas, una a una, y descubre tu coincidencia al final.</p>
+<div class="tool-card chart"  id="herramienta-perfil">
+  <p class="chart-caption">El ADN del comprador habanero</p>
+
+  <div class="test-progreso" id="test-progreso">
+    <span class="test-progreso-texto" id="test-progreso-texto">Pregunta 1 de 10</span>
+    <div class="progreso-barra"><div class="progreso-relleno" id="test-progreso-relleno" style="width:10%"></div></div>
+  </div>
+
+  <div class="tool-stack">
+      <div class="test-paso" data-test-paso>
+<div>
+        <label for="esp-edad" class="tool-label-sm">1. ¿Cuántos años tienes? <span id="esp-val-edad" class="tool-accent">27</span> años</label>
+        <input type="range" id="esp-edad" min="16" max="65" value="27" class="tool-range">
+      </div>
+        <div class="test-nav">
+          <span class="test-nav-espacio"></span>
+          <button type="button" class="btn-test-siguiente" data-paso-siguiente>Siguiente</button>
+        </div>
+      </div>
+      <div class="test-paso" data-test-paso>
+<div>
+        <label for="esp-precio" class="tool-label-sm">2. ¿Cuánto podrías pagar por tu vehículo? <span id="esp-val-precio" class="tool-accent">$1,400</span></label>
+        <input type="range" id="esp-precio" min="0" max="4000" step="100" value="1400" class="tool-range">
+      </div>
+        <div class="test-nav">
+          <button type="button" class="btn-test-anterior" data-paso-anterior>Anterior</button>
+          <button type="button" class="btn-test-siguiente" data-paso-siguiente>Siguiente</button>
+        </div>
+      </div>
+      <div class="test-paso" data-test-paso>
+<div>
+       <label for="esp-licencia" class="tool-label-sm">3. ¿Tienes licencia de conducción?</label>
+        <select id="esp-licencia" class="tool-select">
+          <option value="">—</option>
+          <option value="no">No tengo licencia</option>
+          <option value="si">Sí, tengo licencia</option>
+        </select>
+      </div>
+        <div class="test-nav">
+          <button type="button" class="btn-test-anterior" data-paso-anterior>Anterior</button>
+          <button type="button" class="btn-test-siguiente" data-paso-siguiente>Siguiente</button>
+        </div>
+      </div>
+      <div class="test-paso" data-test-paso>
+<div>
+       <label for="esp-preferencia" class="tool-label-sm">4. ¿Qué tipo de vehículo prefieres?</label>
+        <select id="esp-preferencia" class="tool-select">
+          <option value="">—</option>
+          <option value="electrica">Un vehículo eléctrico</option>
+          <option value="combustion">Uno de combustión</option>
+        </select>
+      </div>
+        <div class="test-nav">
+          <button type="button" class="btn-test-anterior" data-paso-anterior>Anterior</button>
+          <button type="button" class="btn-test-siguiente" data-paso-siguiente>Siguiente</button>
+        </div>
+      </div>
+      <div class="test-paso" data-test-paso>
+<div>
+     <label for="esp-uso" class="tool-label-sm">5. ¿Para qué usarías tu vehículo?</label>
+        <select id="esp-uso" class="tool-select">
+          <option value="">—</option>
+          <option value="personal">Para uso personal</option>
+          <option value="trabajo">Para trabajar (mensajería y encargos)</option>
+        </select>
+      </div>
+        <div class="test-nav">
+          <button type="button" class="btn-test-anterior" data-paso-anterior>Anterior</button>
+          <button type="button" class="btn-test-siguiente" data-paso-siguiente>Siguiente</button>
+        </div>
+      </div>
+      <div class="test-paso" data-test-paso>
+<div>
+        <label for="esp-factor" class="tool-label-sm">6. ¿Qué pesaría más en tu decisión de compra?</label>
+        <select id="esp-factor" class="tool-select">
+          <option value="">—</option>
+          <option value="precio">El precio</option>
+          <option value="autonomia">La autonomía</option>
+          <option value="motor">La potencia del motor</option>
+          <option value="marca">La marca</option>
+        </select>
+      </div>
+        <div class="test-nav">
+          <button type="button" class="btn-test-anterior" data-paso-anterior>Anterior</button>
+          <button type="button" class="btn-test-siguiente" data-paso-siguiente>Siguiente</button>
+        </div>
+      </div>
+      <div class="test-paso" data-test-paso>
+<div>
+        <label for="esp-razon" class="tool-label-sm">7. Si compraras en el mercado informal, ¿por qué sería?</label>
+        <select id="esp-razon" class="tool-select">
+          <option value="">—</option>
+          <option value="precio">Porque sería más barato</option>
+          <option value="confianza">Porque me lo recomendó alguien de confianza</option>
+          <option value="disponibilidad">Porque lo conseguiría enseguida</option>
+          <option value="conocidos">Porque vende un conocido</option>
+        </select>
+      </div>
+        <div class="test-nav">
+          <button type="button" class="btn-test-anterior" data-paso-anterior>Anterior</button>
+          <button type="button" class="btn-test-siguiente" data-paso-siguiente>Siguiente</button>
+        </div>
+      </div>
+      <div class="test-paso" data-test-paso>
+<div>
+        <label for="esp-apagon" class="tool-label-sm">8. ¿Los apagones te han causado problemas para cargar tu vehículo?</label>
+        <select id="esp-apagon" class="tool-select">
+          <option value="">—</option>
+          <option value="si">Sí, me han dejado sin poder cargar</option>
+          <option value="no">No, no me han afectado</option>
+        </select>
+      </div>
+        <div class="test-nav">
+          <button type="button" class="btn-test-anterior" data-paso-anterior>Anterior</button>
+          <button type="button" class="btn-test-siguiente" data-paso-siguiente>Siguiente</button>
+        </div>
+      </div>
+      <div class="test-paso" data-test-paso>
+<div>
+        <label for="esp-carga" class="tool-label-sm">9. Si tuvieras un vehículo eléctrico, ¿cada cuánto lo cargarías?</label>
+        <select id="esp-carga" class="tool-select">
+          <option value="">—</option>
+          <option value="diario">Todos los días</option>
+          <option value="semanal">Una vez a la semana</option>
+        </select>
+      </div>
+        <div class="test-nav">
+          <button type="button" class="btn-test-anterior" data-paso-anterior>Anterior</button>
+          <button type="button" class="btn-test-siguiente" data-paso-siguiente>Siguiente</button>
+        </div>
+      </div>
+      <div class="test-paso" data-test-paso>
+<div>
+        <label for="esp-canal" class="tool-label-sm">10. ¿Dónde comprarías tu vehículo?</label>
+        <select id="esp-canal" class="tool-select">
+          <option value="">—</option>
+          <option value="informal">A un importador o un conocido</option>
+          <option value="formal">En una tienda estatal</option>
+        </select>
+      </div>
+        <div class="test-nav">
+          <button type="button" class="btn-test-anterior" data-paso-anterior>Anterior</button>
+          <button type="button" class="btn-test-siguiente" data-paso-siguiente>Ver mi resultado</button>
+        </div>
+      </div>
+  </div>
+
+  <!-- Resultado -->
+  <div aria-live="polite" class="tool-result" id="esp-panel-resultado" hidden>
+    <p class="tool-result-title">
+      Coincidencia con la muestra real
+    </p>
+   <p id="esp-resultado-porcentaje" class="tool-result-value">
+       —
+    </p>
+    <p id="esp-resultado-detalle" class="tool-detail">
+      Responde las 10 preguntas para ver tu coincidencia con la muestra.
+    </p>
+    <button type="button" class="btn-reiniciar-test" id="btn-reiniciar-test">Reiniciar el test</button>
+  </div>
+</div>
+    </div>
+    <div class="nav-pasos" id="nav-pasos-perfil" hidden>
+      <button type="button" class="btn-anterior" data-ir="0">Anterior</button>
+      <button type="button" class="btn-siguiente" data-ir="2">Siguiente</button>
+    </div>
+  </section>
+
+  <!-- ===== PANTALLA 2 · ESTIMADOR DE PRECIO ===== -->
+  <section class="pantalla" id="pantalla-precio" hidden>
+    <div class="progreso">
+      <div class="progreso-fila">
+        <span class="progreso-texto">Paso 2 de 3</span>
+        <button type="button" class="btn-saltar" data-ir="3">Saltar esta</button>
+      </div>
+      <div class="progreso-barra"><div class="progreso-relleno" style="width:66%"></div></div>
+    </div>
+    <div class="tarjeta-pantalla">
+      <h2>¿Es un precio justo?</h2>
+      <p class="pantalla-sub"><span id="previo-test" hidden>Ya sabes qué tipo de comprador eres. </span>Antes de pagar, comprueba: con su potencia y su autonomía, ¿cuánto debería costar tu vehículo?</p>
+<div class="tool-card-3 chart"  id="herramienta-precio">
+  <p class="chart-caption">¿Es un precio justo?</p>
+  <div class="tool-field">
+    <label for="select-vehiculo" class="tool-label">
+      Elige el tipo de vehículo:
+    </label>
+    <select id="select-vehiculo" class="tool-select-3">
+      <option value="electricas">Moto eléctrica</option>
+      <option value="patinetes">Patinete eléctrico</option>
+      <option value="combustion">Moto de combustión</option>
+      <option value="bicis">Bicicleta eléctrica</option>
+    </select>
+  </div>
+
+  <div class="tool-stack-2">
+    <!-- Slider 1 (Variable principal) -->
+    <div>
+      <label for="slider-var1" class="tool-label-inline">
+        <span id="label-var1">Potencia:</span> <span id="val-var1" class="tool-accent">3000 W</span>
+      </label>
+      <input type="range" id="slider-var1" min="500" max="5000" step="100" value="3000" class="tool-range-3">
+    </div>
+
+    <!-- Slider 2 (Variable secundaria) -->
+    <div id="contenedor-var2">
+      <label for="slider-var2" class="tool-label-inline">
+        <span id="label-var2">Autonomía:</span> <span id="val-var2" class="tool-accent">120 km</span>
+      </label>
+      <input type="range" id="slider-var2" min="40" max="200" step="5" value="120" class="tool-range-3">
+    </div>
+  </div>
+
+  <!-- Resultado -->
+  <div aria-live="polite" class="tool-result">
+    <p id="resultado-titulo" class="tool-result-title">
+      Precio estimado por el modelo
+    </p>
+    <p id="resultado-precio" class="tool-result-value">
+      $2,500
+    </p>
+    <p id="nota-modelo" class="tool-note">
+      Estimación de orientación, calculada con precios reales de anuncios.
+    </p>
+  </div>
+</div>
+    </div>
+    <div class="nav-pasos">
+      <button type="button" class="btn-anterior" data-ir="1">Anterior</button>
+      <button type="button" class="btn-siguiente" data-ir="3">Siguiente</button>
+    </div>
+  </section>
+
+  <!-- ===== PANTALLA 3 · CALCULADORA DE IMPORTACIÓN ===== -->
+  <section class="pantalla" id="pantalla-importar" hidden>
+    <div class="progreso">
+      <div class="progreso-fila">
+        <span class="progreso-texto">Paso 3 de 3</span>
+        <button type="button" class="btn-saltar" data-ir="4">Saltar esta</button>
+      </div>
+      <div class="progreso-barra"><div class="progreso-relleno" style="width:100%"></div></div>
+    </div>
+    <div class="tarjeta-pantalla">
+      <h2>¿Te conviene importar tu propio vehículo?</h2>
+      <p class="pantalla-sub">Traerla tú mismo puede salirte más barato… o no. Elige el vehículo, mueve el precio y compruébalo al instante.</p>
+<div class="tool-card-2 chart"  id="herramienta-importar">
+  <p class="chart-caption">Calculadora: ¿Te conviene importar tu propio vehículo?</p>
+
+  <div class="tool-field">
+    <label for="calc-vehiculo" class="tool-label">
+      ¿Qué vehículo quieres importar?
+    </label>
+    <select id="calc-vehiculo" class="tool-select-2">
+      <option value="electricas">Moto eléctrica</option>
+      <option value="combustion">Moto de combustión</option>
+      <option value="bicis">Bicicleta eléctrica</option>
+      <option value="patinetes">Patinete eléctrico</option>
+    </select>
+  </div>
+
+  <div class="tool-field-2">
+    <label for="calc-precio-extranjero" class="tool-label-inline">
+      Precio del vehículo en el extranjero: <span id="calc-val-extranjero" class="tool-accent">$500 USD</span>
+    </label>
+    <input type="range" id="calc-precio-extranjero" min="0" max="3000" step="50" value="500" class="tool-range-2">
+  </div>
+
+  <!-- Panel de resultados -->
+  <div aria-live="polite" class="tool-row">
+
+    <div class="tool-mini">
+      <p class="tool-mini-title">Costo de Importar</p>
+      <p id="calc-costo-total" class="tool-mini-value">$700</p>
+      <p class="tool-mini-note">(Vehículo + Arancel)</p>
+    </div>
+
+    <div class="tool-mini-alt">
+      <p class="tool-mini-title">Precio en Revolico</p>
+      <p id="calc-precio-revolico" class="tool-mini-value-gris">$2,500</p>
+      <p class="tool-mini-note">(Precio mediano informal)</p>
+    </div>
+
+    <div class="tool-mini-destacado">
+      <p class="tool-mini-title-destacado">Tu Ahorro</p>
+      <p id="calc-ahorro" class="tool-mini-value-destacado">$1,800</p>
+      <p class="tool-mini-note-destacado">Si decides importar</p>
+    </div>
+
+  </div>
+
+  <p class="tool-note-center">
+    * No incluye costos de envío, gestoría ni el tiempo de espera (puede superar los 3 meses).
+  </p>
+</div>
+    </div>
+    <div class="nav-pasos">
+      <button type="button" class="btn-anterior" data-ir="2">Anterior</button>
+      <button type="button" class="btn-siguiente" data-ir="4">Terminar</button>
+    </div>
+  </section>
+
+  <!-- ===== PANTALLA 4 · CIERRE ===== -->
+  <section class="pantalla" id="pantalla-cierre" hidden>
+    <div class="cierre-card">
+      <h2>Ya recorriste el mercado entero</h2>
+      <p>Ya sabes qué tipo de comprador eres, si un precio es justo y si te conviene traerla de fuera. Si conoces a alguien a punto de comprar su vehículo, pásale estas herramientas: le pueden ahorrar mucho dinero.</p>
+      <div class="cierre-acciones">
+        <button type="button" class="btn-compartir" id="btn-compartir">Compartir estas herramientas</button>
+        <a class="btn-sitio" href="https://dagmaryy.github.io/Proyecto-ICD/">Ver todos los datos del mercado</a>
+        <button type="button" class="btn-reiniciar" data-ir="0">Volver a empezar</button>
+      </div>
+      <p class="compartir-aviso" id="compartir-aviso" aria-live="polite"></p>
+    </div>
+    <p class="credito">Datos: Proyecto-ICD · 1,200 anuncios de Revolico y 30 entrevistas (sep.–oct. 2026)</p>
+  </section>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var selectVeh = document.getElementById("calc-vehiculo");
+  var sliderPrecio = document.getElementById("calc-precio-extranjero");
+  var valExtranjero = document.getElementById("calc-val-extranjero");
+
+  var resTotal = document.getElementById("calc-costo-total");
+  var resRevolico = document.getElementById("calc-precio-revolico");
+  var resAhorro = document.getElementById("calc-ahorro");
+
+  var datos = {
+    electricas: { arancel: 200, revolico: 2500 },
+    combustion: { arancel: 850, revolico: 2100 },
+    bicis: { arancel: 100, revolico: 600 },
+    patinetes: { arancel: 60, revolico: 595 }
+  };
+
+  function calcular() {
+    var tipo = selectVeh.value;
+    var precioExt = parseFloat(sliderPrecio.value);
+    var config = datos[tipo];
+
+    valExtranjero.textContent = "$" + precioExt.toLocaleString("en-US") + " USD";
+
+    var costoTotal = precioExt + config.arancel;
+    var ahorro = config.revolico - costoTotal;
+
+    resTotal.textContent = "$" + costoTotal.toLocaleString("en-US");
+    resRevolico.textContent = "$" + config.revolico.toLocaleString("en-US");
+
+    resAhorro.style.fontSize = "";
+if (ahorro >= 0) {
+  resAhorro.textContent = "$" + ahorro.toLocaleString("en-US");
+  resAhorro.style.color = "#186faf";
+} else {
+  resAhorro.textContent = "Pierdes $" + Math.abs(ahorro).toLocaleString("en-US");
+  resAhorro.style.fontSize = "24px";
+  resAhorro.style.color = "#C0392B";
+}
+  }
+
+  selectVeh.addEventListener("change", calcular);
+  sliderPrecio.addEventListener("input", calcular);
+
+  calcular();
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var selectVehiculo = document.getElementById("select-vehiculo");
+  var slider1 = document.getElementById("slider-var1");
+  var slider2 = document.getElementById("slider-var2");
+  var contenedorVar2 = document.getElementById("contenedor-var2");
+
+  var label1 = document.getElementById("label-var1");
+  var label2 = document.getElementById("label-var2");
+  var val1 = document.getElementById("val-var1");
+  var val2 = document.getElementById("val-var2");
+
+  var resTitulo = document.getElementById("resultado-titulo");
+  var resPrecio = document.getElementById("resultado-precio");
+  var nota = document.getElementById("nota-modelo");
+
+  var config = {
+    electricas: {
+      modo: "predictor",
+      var1: { label: "Potencia del motor:", min: 500, max: 5000, step: 100, val: 3000, sufijo: "W", base: 3000, factor: 0.40 },
+      var2: { label: "Autonomía:", min: 40, max: 200, step: 5, val: 120, sufijo: "km", base: 120, factor: 8.5 },
+      precioBase: 2500,
+      titulo: "Precio estimado por el modelo",
+      nota: "Estimación de orientación, calculada con precios reales de anuncios."
+    },
+    patinetes: {
+      modo: "predictor",
+      var1: { label: "Potencia del motor:", min: 250, max: 1500, step: 50, val: 500, sufijo: "W", base: 500, factor: 0.60 },
+      var2: { label: "Autonomía:", min: 15, max: 80, step: 5, val: 48, sufijo: "km", base: 48, factor: 4.5 },
+      precioBase: 595,
+      titulo: "Precio estimado por el modelo",
+      nota: "Estimación lineal ilustrativa a partir de la mediana de patinetes. Úsala solo como orientación."
+    },
+    combustion: {
+      modo: "comparador",
+      var1: { label: "Cilindrada:", min: 50, max: 250, step: 25, val: 150, sufijo: "cc" },
+      titulo: "Precio mediano del mercado",
+      nota: "Datos reales de 272 anuncios. El precio depende de otros factores no capturados (marca, estado)."
+    },
+    bicis: {
+      modo: "comparador",
+      var1: { label: "Potencia del motor:", min: 250, max: 2000, step: 50, val: 750, sufijo: "W" },
+      titulo: "Precio mediano del mercado",
+      nota: "Estimación lineal ilustrativa. El mercado de bicis está muy atomizado."
+    }
+  };
+var medianasCombustion = { 50:{p:650,n:2}, 125:{p:1950,n:109}, 150:{p:1979,n:63}, 175:{p:2550,n:10}, 200:{p:2500,n:60}, 250:{p:2600,n:28} };
+
+function actualizarUI() {
+  var tipo = selectVehiculo.value;
+  var c = config[tipo];
+
+  label1.textContent = c.var1.label;
+  slider1.min = c.var1.min;
+  slider1.max = c.var1.max;
+  slider1.step = c.var1.step;
+  slider1.value = c.var1.val;
+  val1.textContent = c.var1.val + " " + c.var1.sufijo;
+
+  if (c.modo === "predictor") {
+    contenedorVar2.style.display = "block";
+    label2.textContent = c.var2.label;
+    slider2.min = c.var2.min;
+    slider2.max = c.var2.max;
+    slider2.step = c.var2.step;
+    slider2.value = c.var2.val;
+    val2.textContent = c.var2.val + " " + c.var2.sufijo;
+  } else {
+    contenedorVar2.style.display = "none";
+  }
+
+  resTitulo.textContent = c.titulo;
+  nota.textContent = c.nota;
+  calcular();
+}
+
+function calcular() {
+  var tipo = selectVehiculo.value;
+  var c = config[tipo];
+  var v1 = parseFloat(slider1.value);
+  val1.textContent = v1 + " " + c.var1.sufijo;
+
+  var precioFinal = 0;
+
+  if (tipo === "electricas" || tipo === "patinetes") {
+    var v2 = parseFloat(slider2.value);
+    val2.textContent = v2 + " " + c.var2.sufijo;
+    var ajuste1 = (v1 - c.var1.base) * c.var1.factor;
+    var ajuste2 = (v2 - c.var2.base) * c.var2.factor;
+    precioFinal = c.precioBase + ajuste1 + ajuste2;
+    if (precioFinal < 200) precioFinal = 200;
+  } else if (tipo === "combustion") {
+    var claves = Object.keys(medianasCombustion).map(Number);
+    var cc = claves.reduce(function(a, b){ return Math.abs(b - v1) < Math.abs(a - v1) ? b : a; });
+    if (Math.abs(cc - v1) > 12) {
+      resPrecio.textContent = "—";
+      nota.textContent = "No hay anuncios de ~" + v1 + " cc en la muestra.";
+      return;
+    }
+    precioFinal = medianasCombustion[cc].p;
+    nota.textContent = "Mediana de " + medianasCombustion[cc].n + " anuncios de ~" + cc + " cc.";
+  } else if (tipo === "bicis") {
+    precioFinal = 600 + ((v1 - 750) * 0.15);
+    if (precioFinal < 430) precioFinal = 430;
+  }
+
+  resPrecio.textContent = "$" + Math.round(precioFinal).toLocaleString("en-US");
+}
+
+selectVehiculo.addEventListener("change", actualizarUI);
+slider1.addEventListener("input", calcular);
+slider2.addEventListener("input", calcular);
+actualizarUI();
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var inputs = [
+    "esp-edad", "esp-precio", "esp-licencia", "esp-preferencia", "esp-uso",
+    "esp-factor", "esp-razon", "esp-apagon", "esp-carga", "esp-canal"
+  ].map(id => document.getElementById(id));
+
+  var valEdad = document.getElementById("esp-val-edad");
+  var valPrecio = document.getElementById("esp-val-precio");
+ var resPorcentaje = document.getElementById("esp-resultado-porcentaje");
+var resDetalle = document.getElementById("esp-resultado-detalle");
+
+var activo = false;
+
+function calcularEspejo() {
+  if (!activo) {
+    resPorcentaje.textContent = "—";
+    resPorcentaje.style.color = "#6B7280";
+    resDetalle.textContent = "Responde las 10 preguntas para ver tu coincidencia con la muestra.";
+    return;
+  }
+
+  var edad = parseInt(document.getElementById("esp-edad").value);
+  var precio = parseInt(document.getElementById("esp-precio").value);
+
+  valEdad.textContent = edad;
+  valPrecio.textContent = "$" + precio.toLocaleString("en-US");
+
+  var match = 0;
+  var respondidas = 2; // los 2 sliders siempre cuentan
+  var comentarios = [];
+
+  // 1. Edad
+  if (edad >= 22 && edad <= 32) { match += 10; comentarios.push("tu edad"); }
+  // 2. Presupuesto
+  if (precio >= 1000 && precio <= 1800) { match += 10; comentarios.push("tu presupuesto"); }
+
+  function chequear(id, valorBuscado, etiqueta) {
+    var v = document.getElementById(id).value;
+    if (v === "") return;
+    respondidas++;
+    var ok = Array.isArray(valorBuscado) ? valorBuscado.indexOf(v) !== -1 : v === valorBuscado;
+    if (ok) { match += 10; comentarios.push(etiqueta); }
+  }
+
+  chequear("esp-licencia", "no", "la falta de licencia");
+  chequear("esp-preferencia", "electrica", "tu preferencia eléctrica");
+  chequear("esp-uso", "personal", "el uso personal");
+  chequear("esp-factor", ["precio", "autonomia"], "tus prioridades de compra");
+  chequear("esp-razon", ["precio", "confianza"], "tu razón para elegir el canal informal");
+  chequear("esp-apagon", "si", "los problemas por apagón");
+  chequear("esp-carga", "diario", "la carga diaria");
+  chequear("esp-canal", "informal", "el canal informal");
+
+  resPorcentaje.textContent = match + "%";
+
+  if (match >= 80) resPorcentaje.style.color = "#186faf";
+  else if (match >= 50) resPorcentaje.style.color = "#C89933";
+  else resPorcentaje.style.color = "#991B1B";
+
+  var faltan = 10 - respondidas;
+
+  if (match === 100) {
+    resDetalle.innerHTML = "¡Eres el comprador promedio perfecto! Coincides en absolutamente todo con la muestra.";
+  } else if (faltan > 0) {
+    var lista = comentarios.length ? comentarios.join(", ") : "ninguna todavía";
+    resDetalle.innerHTML = "Has respondido <strong>" + respondidas + " de 10</strong> variables. Coincides en: <strong>" + lista + "</strong>. Te faltan " + faltan + " por responder.";
+  } else if (match >= 70) {
+    resDetalle.innerHTML = "Tienes un perfil muy similar al habanero típico. Coincides en: <strong>" + comentarios.join(", ") + "</strong>.";
+  } else if (match >= 40) {
+    resDetalle.innerHTML = "Tienes un perfil mixto. Coincides en: <strong>" + comentarios.join(", ") + "</strong>.";
+  } else {
+    resDetalle.innerHTML = "Tus decisiones se alejan bastante de la media. Eres un comprador atípico.";
+  }
+}
+
+inputs.forEach(function(input) {
+  input.addEventListener("input", function() { activo = true; calcularEspejo(); });
+  input.addEventListener("change", function() { activo = true; calcularEspejo(); });
+});
+
+calcularEspejo();
+});
+</script>
+<script>
+(function() {
+  var pantallas = Array.prototype.slice.call(document.querySelectorAll(".pantalla"));
+  function mostrar(i) {
+    pantallas.forEach(function(p, idx) {
+      p.hidden = idx !== i;
+      if (idx === i) { p.classList.add("pantalla-activa"); } else { p.classList.remove("pantalla-activa"); }
+    });
+    if (i === 2) {
+      var previo = document.getElementById("previo-test");
+      if (previo) previo.hidden = !window.__perfilHecho;
+    }
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll("[data-ir]").forEach(function(b) {
+    b.addEventListener("click", function() {
+      mostrar(parseInt(b.getAttribute("data-ir"), 10));
+    });
+  });
+  pantallas[0].classList.add("pantalla-activa");
+  var btnCompartir = document.getElementById("btn-compartir");
+  var aviso = document.getElementById("compartir-aviso");
+  if (btnCompartir) {
+    btnCompartir.addEventListener("click", function() {
+      var datos = {
+        title: "Herramientas del mercado",
+        text: "Antes de comprar tu vehículo, haz tus cuentas: calcula si te conviene importar, comprueba si un precio es justo y descubre tu perfil de comprador.",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        navigator.share(datos).catch(function() {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(datos.url).then(function() {
+          aviso.textContent = "Enlace copiado. Pégalo donde quieras compartirlo.";
+        });
+      } else {
+        aviso.textContent = "Copia el enlace de esta página desde la barra de direcciones para compartirla.";
+      }
+    });
+  }
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pasos = Array.prototype.slice.call(document.querySelectorAll("#herramienta-perfil .test-paso"));
+  if (!pasos.length) return;
+  var textoProgreso = document.getElementById("test-progreso-texto");
+  var relleno = document.getElementById("test-progreso-relleno");
+  var bloqueProgreso = document.getElementById("test-progreso");
+  var panelResultado = document.getElementById("esp-panel-resultado");
+  var navPasosPerfil = document.getElementById("nav-pasos-perfil");
+  var subPerfil = document.getElementById("sub-perfil");
+  var actual = 0;
+  var temporizador = null;
+
+  function mostrarPaso(i) {
+    actual = i;
+    pasos.forEach(function(p, idx) { p.hidden = idx !== i; });
+    if (subPerfil) subPerfil.hidden = i !== 0;
+    if (textoProgreso) textoProgreso.textContent = "Pregunta " + (i + 1) + " de " + pasos.length;
+    if (relleno) relleno.style.width = ((i + 1) / pasos.length * 100) + "%";
+  }
+
+  function terminar() {
+    window.__perfilHecho = true;
+    pasos.forEach(function(p) { p.hidden = true; });
+    if (subPerfil) subPerfil.hidden = true;
+    if (bloqueProgreso) bloqueProgreso.hidden = true;
+    if (navPasosPerfil) navPasosPerfil.hidden = false;
+    if (panelResultado) {
+      panelResultado.hidden = false;
+      panelResultado.classList.remove("revelar");
+      void panelResultado.offsetWidth;
+      panelResultado.classList.add("revelar");
+    }
+  }
+
+  function avanzar() {
+    if (actual < pasos.length - 1) { mostrarPaso(actual + 1); } else { terminar(); }
+  }
+
+  pasos.forEach(function(paso, idx) {
+    var btnSig = paso.querySelector("[data-paso-siguiente]");
+    var btnAnt = paso.querySelector("[data-paso-anterior]");
+    var control = paso.querySelector("select, input");
+    if (btnAnt) {
+      btnAnt.addEventListener("click", function() { if (actual > 0) mostrarPaso(actual - 1); });
+    }
+    if (btnSig) {
+      btnSig.addEventListener("click", function() { avanzar(); });
+    }
+    if (control && control.tagName === "SELECT") {
+      if (btnSig) btnSig.disabled = control.value === "";
+      control.addEventListener("change", function() {
+        if (btnSig) btnSig.disabled = control.value === "";
+        if (control.value !== "" && idx === actual) {
+          if (temporizador) clearTimeout(temporizador);
+          temporizador = setTimeout(avanzar, 350);
+        }
+      });
+    }
+  });
+
+  var btnReiniciar = document.getElementById("btn-reiniciar-test");
+  if (btnReiniciar) {
+    btnReiniciar.addEventListener("click", function() {
+      window.__perfilHecho = false;
+      ["esp-licencia", "esp-preferencia", "esp-uso", "esp-factor", "esp-razon", "esp-apagon", "esp-carga", "esp-canal"].forEach(function(id) {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("esp-edad").value = 27;
+      document.getElementById("esp-precio").value = 1400;
+      document.getElementById("esp-val-edad").textContent = 27;
+      document.getElementById("esp-val-precio").textContent = "$1,400";
+      var rp = document.getElementById("esp-resultado-porcentaje");
+      var rd = document.getElementById("esp-resultado-detalle");
+      rp.textContent = "—";
+      rp.style.color = "#6B7280";
+      rd.textContent = "Responde las 10 preguntas para ver tu coincidencia con la muestra.";
+      pasos.forEach(function(paso) {
+        var b = paso.querySelector("[data-paso-siguiente]");
+        var c = paso.querySelector("select");
+        if (b && c) b.disabled = true;
+      });
+      if (panelResultado) panelResultado.hidden = true;
+      if (bloqueProgreso) bloqueProgreso.hidden = false;
+      if (navPasosPerfil) navPasosPerfil.hidden = true;
+      mostrarPaso(0);
+    });
+  }
+
+  mostrarPaso(0);
+});
+</script>
+</body>
+</html>
