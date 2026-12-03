@@ -15,10 +15,15 @@ Ver en vivo: https://dagmaryy.github.io/Proyecto-CCD/ (`index.html`, `Herramient
 ### 2. Tarjetas — Datos curiosos del mercado
 Portada + 3 tarjetas cuadradas descargables en PNG 1080×1080 + tarjeta de cierre:
 1. Tres mercados en uno (los anuncios agrupados por precio)
-2. Estatal vs informal (TIENDA VEDCA $1,300 vs VEDCA informal $1,925)
+2. Estatal vs informal (TIENDA VEDCA $1,300 vs VEDCA informal $1,800, sobreprecio 38%)
 3. La Habana, la provincia más peligrosa para rodar (el dato oficial de la ONEI)
 
 Ver en vivo: https://dagmaryy.github.io/Proyecto-CCD/Tarjetas_Datos_curiosos_del_mercado.html
+
+### 3. Mapa del mundo
+El mundo en el centro y las tres piezas alrededor, con una flecha de entrada por audiencia, en una sola hoja: la ficha del mundo (mundo en una frase, dato canónico, fuente, tres audiencias y una pregunta que el dato no responde) y las fichas de las tres piezas (formato/medio, audiencia, qué aporta, acción y fuente).
+
+Ver en vivo: https://dagmaryy.github.io/Proyecto-CCD/Mapa_del_mundo.html
 
 ## Datos
 
