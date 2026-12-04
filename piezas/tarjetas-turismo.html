@@ -308,6 +308,9 @@
   }
   .card-2 .chart-title{ color:#074461; }
   .card-2 .chart-note{ color:#3D5A68; }
+  .card-2 .legend{ list-style:none; margin:1.3cqi 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.8cqi 3.2cqi; }
+  .card-2 .legend li{ display:flex; align-items:center; gap:1cqi; font-size:2.2cqi; font-weight:600; color:#274b5c; line-height:1.25; }
+  .card-2 .legend i{ width:2.3cqi; height:2.3cqi; border-radius:50%; flex:none; }
   .card-2 .pastilla{
     margin-top:1.7cqi;
     background:#074461;
@@ -555,11 +558,16 @@
         <div class="kicker">Tarjeta 2 · Turismo · Los que sí vienen</div>
         <h2 class="hook">Pocos llegan, y de pocos lugares.</h2>
 
-        <div class="fromline">casi 4 vinieron de Canadá (39 %) y 6 del resto del mundo junto (61 %). Si ese mercado tropieza, lo siente todo el país.</div>
-
         <div class="chartbox">
           <p class="chart-title">De cada 10 visitantes de 2024…</p>
-          <svg id="canada" viewBox="0 0 400 86" width="100%" role="img" aria-label="Diez figuras de visitantes: cuatro en rojo representan a Canadá, el 39 por ciento del total; seis en azul pálido representan al resto del mundo, el 61 por ciento"></svg>
+          <svg id="canada" viewBox="0 0 400 48" width="100%" role="img" aria-label="Diez figuras de visitantes, cada color un mercado: cuatro de Canadá, una de cubanos residentes en el exterior, una de Rusia, una de Estados Unidos y tres del resto del mundo"></svg>
+          <ul class="legend">
+            <li><i style="background:#ED193F"></i>Canadá · 39 %</li>
+            <li><i style="background:#E3B700"></i>Cubanos en el exterior · 13 %</li>
+            <li><i style="background:#0A5A82"></i>Rusia · 8 %</li>
+            <li><i style="background:#199ED9"></i>Estados Unidos · 6 %</li>
+            <li><i style="background:#9DB8C4"></i>Resto del mundo · 34 %</li>
+          </ul>
         </div>
 
         <div class="pastilla">
@@ -583,7 +591,7 @@
         <h2 class="hook">Lo que se pierde con cada avión vacío</h2>
 
         <div class="chartbox goalbar">
-          <p class="chart-title">La meta que no se cumplió (millones, 2024)</p>
+          <p class="chart-title">La meta que no se cumplió (en millones)</p>
           <div class="grow">
             <div class="glabel">Meta oficial</div>
             <div class="gtrack"><div class="gfill gfill-meta"></div></div>
@@ -594,7 +602,7 @@
             <div class="gtrack"><div class="gfill gfill-real"></div></div>
             <div class="gval">2,2</div>
           </div>
-          <p class="chart-note">Faltaron unos 800.000 visitantes para la meta del año: más de un avión lleno tras otro que nunca aterrizó.</p>
+          <p class="chart-note">Faltaron unos 800.000 visitantes para la meta del 2024: más de un avión lleno tras otro que nunca aterrizó.</p>
         </div>
 
         <div class="pastilla">Un visitante que no llega no es solo una estadística de aeropuerto: el turismo reparte sus ingresos entre miles de manos, y su caída se siente primero en los bolsillos más modestos.</div>
@@ -644,10 +652,10 @@
         </div>
         <p class="thanks">Gracias por llegar hasta aquí. La historia no termina en estas tarjetas.</p>
         <div class="links">
-          <a class="linkbox lb-1" href="https://muse.ai/s/web-interactiva-nacimientos-y-1d34de53-xrw6xexzxc4xgxxbx0/xyiM7cVTSKi9u1B6VUaIkWev0QaCLCnDWyjB-PNi0cU" target="_blank" rel="noopener">
-            <div class="lt">Sigue en la web interactiva</div>
-            <div class="ln">Los que no nacen y los que envejecen — Historia 2</div>
-            <div class="lu">muse.ai/s/web-interactiva-nacimientos…</div>
+          <a class="linkbox lb-1" href="https://dagmaryy.github.io/Proyecto-CCD/" target="_blank" rel="noopener">
+            <div class="lt">Sigue explorando</div>
+            <div class="ln">Proyecto CCD — web interactiva</div>
+            <div class="lu">dagmaryy.github.io/Proyecto-CCD</div>
           </a>
           <a class="linkbox lb-2" href="https://github.com/Dagmaryy/Un-pais-que-cambia" target="_blank" rel="noopener">
             <div class="lt">La serie completa</div>
@@ -672,32 +680,14 @@
     if (!svg) return;
     var NS = 'http://www.w3.org/2000/svg';
     var PERSON = 'M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z';
+    var COLORS = ['#ED193F', '#ED193F', '#ED193F', '#ED193F', '#E3B700', '#0A5A82', '#199ED9', '#9DB8C4', '#9DB8C4', '#9DB8C4'];
     for (var i = 0; i < 10; i++) {
       var p = document.createElementNS(NS, 'path');
       p.setAttribute('d', PERSON);
       p.setAttribute('transform', 'translate(' + (18 + i * 37) + ',4) scale(1.5)');
-      if (i < 4) {
-        p.setAttribute('fill', '#ED193F');
-      } else {
-        p.setAttribute('fill', '#074461');
-        p.setAttribute('fill-opacity', '0.22');
-      }
+      p.setAttribute('fill', COLORS[i]);
       svg.appendChild(p);
     }
-    function label(x, anchor, color, text) {
-      var t = document.createElementNS(NS, 'text');
-      t.setAttribute('x', x);
-      t.setAttribute('y', 66);
-      t.setAttribute('text-anchor', anchor);
-      t.setAttribute('font-family', 'Archivo');
-      t.setAttribute('font-weight', '800');
-      t.setAttribute('font-size', '13.5');
-      t.setAttribute('fill', color);
-      t.textContent = text;
-      svg.appendChild(t);
-    }
-    label(18, 'start', '#ED193F', 'Canadá · 39 %');
-    label(382, 'end', '#3D5A68', 'Resto del mundo · 61 %');
   })();
 
   function downloadCard(btn) {
