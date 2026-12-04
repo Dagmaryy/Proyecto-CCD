@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>Mapa del mundo Un país que cambia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,26 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#FFFDF8; --paper-soft:#FBF7EC;
-    --ink:#23272B; --ink-soft:#41474D; --ink-faint:#7A8288;
-    --blue:#1F4E79; --blue-soft:#EAF1F7;
-    --gold:#B8860B; --gold-soft:#F2E2B4;
-    --line:#D9DEE2; --line-soft:#E7E2D2;
-    --sabio:#472C3B; --detec:#28441E; --transf:#24503C; --sombra:#074461;
-    --sabio-soft:#F6ECEF; --detec-soft:#EEF2E4; --transf-soft:#EAF3ED; --sombra-soft:#EAF6FB;
-    color-scheme:light;
-  }
-  @media (prefers-color-scheme:dark){
-    :root{
-      --paper:#171512; --paper-soft:#1F1C16;
-      --ink:#F0EBDD; --ink-soft:#D5CFBE; --ink-faint:#A29A86;
-      --blue:#9CC0E4; --blue-soft:#1D2A38;
-      --gold:#D9A92F; --gold-soft:#3A3117;
-      --line:#3B382E; --line-soft:#333026;
-      --sabio:#D8B7C4; --detec:#B9CBA6; --transf:#A9D3B8; --sombra:#A9D2EC;
-      --sabio-soft:#2E2128; --detec-soft:#232B1C; --transf-soft:#1E2F26; --sombra-soft:#16283A;
-      color-scheme:dark;
-    }
+    /* Paleta de la bandera cubana: azul, blanco y rojo — modo claro */
+    --paper:#FFFFFF; --paper-soft:#F2F5FA;
+    --ink:#0F2B5B; --ink-soft:#2E4A73; --ink-faint:#5B6B84;
+    --blue:#002A8F; --blue-soft:#E6ECF7;
+    --red:#CF142B;
+    --gold:#CF142B; --gold-soft:#FDE8EA;
+    --line:#CBD6E8; --line-soft:#E1E8F2;
+    color-scheme:light only;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -53,32 +41,7 @@
   .pieza{display:block;text-decoration:none;color:inherit;border:1.5px dashed var(--blue);background:var(--paper);padding:18px 20px 15px;scroll-margin-top:16px}
   .pieza:hover{border-style:solid}
   .pieza .num{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 6px;display:flex;align-items:center;gap:8px}
-  .pieza .num i{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}
-  /* Color propio de cada pieza: borde, fondo suave, título y acentos */
-  .pieza[data-c="detec"]{border-color:var(--detec);background:var(--detec-soft)}
-  .pieza[data-c="detec"] .num{color:var(--detec)}
-  .pieza[data-c="detec"] .num i{background:var(--detec)}
-  .pieza[data-c="detec"] h2{color:var(--detec)}
-  .pieza[data-c="detec"] p.fuente strong{color:var(--detec)}
-  .pieza[data-c="detec"] p.ver{color:var(--detec)}
-  .pieza[data-c="sabio"]{border-color:var(--sabio);background:var(--sabio-soft)}
-  .pieza[data-c="sabio"] .num{color:var(--sabio)}
-  .pieza[data-c="sabio"] .num i{background:var(--sabio)}
-  .pieza[data-c="sabio"] h2{color:var(--sabio)}
-  .pieza[data-c="sabio"] p.fuente strong{color:var(--sabio)}
-  .pieza[data-c="sabio"] p.ver{color:var(--sabio)}
-  .pieza[data-c="sombra"]{border-color:var(--sombra);background:var(--sombra-soft)}
-  .pieza[data-c="sombra"] .num{color:var(--sombra)}
-  .pieza[data-c="sombra"] .num i{background:var(--sombra)}
-  .pieza[data-c="sombra"] h2{color:var(--sombra)}
-  .pieza[data-c="sombra"] p.fuente strong{color:var(--sombra)}
-  .pieza[data-c="sombra"] p.ver{color:var(--sombra)}
-  .pieza[data-c="transf"]{border-color:var(--transf);background:var(--transf-soft)}
-  .pieza[data-c="transf"] .num{color:var(--transf)}
-  .pieza[data-c="transf"] .num i{background:var(--transf)}
-  .pieza[data-c="transf"] h2{color:var(--transf)}
-  .pieza[data-c="transf"] p.fuente strong{color:var(--transf)}
-  .pieza[data-c="transf"] p.ver{color:var(--transf)}
+  .pieza .num i{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block;background:var(--red)}
   .pieza h2{font-family:"Newsreader",Georgia,serif;font-size:1.32rem;line-height:1.2;font-weight:700;color:var(--blue);margin:0 0 7px}
   .pieza p.desc{font-size:.9rem;line-height:1.5;color:var(--ink-soft);margin:0 0 11px}
   .pieza p.desc strong{color:var(--ink)}
@@ -89,29 +52,13 @@
   .pieza-2{grid-column:1}
   .pieza-3{grid-column:2}
 
-  .mundo{grid-column:1/-1;justify-self:center;width:264px;height:264px;border:2.5px solid var(--blue);border-radius:50%;outline:1px solid var(--gold);outline-offset:7px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}
-  .mundo .num{font-size:.74rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 9px}
-  .mundo p.tema{font-family:"Newsreader",Georgia,serif;font-size:1.08rem;line-height:1.42;font-weight:600;color:var(--blue);margin:0 0 10px}
-  .mundo p.datos{font-size:.74rem;line-height:1.5;color:var(--ink-faint);margin:0}
+  .mundo{grid-column:1/-1;justify-self:center;width:264px;height:264px;border:2.5px solid var(--blue);border-radius:50%;outline:2px solid var(--red);outline-offset:7px;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}
+  .mundo .num{font-size:.74rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#FFFFFF;margin:0 0 9px}
+  .mundo p.tema{font-family:"Newsreader",Georgia,serif;font-size:1.08rem;line-height:1.42;font-weight:600;color:#FFFFFF;margin:0 0 10px}
+  .mundo p.datos{font-size:.74rem;line-height:1.5;color:#E6ECF7;margin:0}
 
   .etiqueta{background:var(--paper);border:1.5px solid var(--blue);padding:8px 12px;font-size:.8rem;line-height:1.45;color:var(--ink-soft)}
   .etiqueta strong{display:block;font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
-  /* Etiqueta y flecha de entrada con el color de su pieza */
-  .flecha-1 .etiqueta{border-color:var(--sabio);background:var(--sabio-soft)}
-  .flecha-1 .etiqueta strong{color:var(--sabio)}
-  .flecha-1 svg line{stroke:var(--sabio)}
-  .flecha-1 svg marker path{fill:var(--sabio)}
-  .flecha-1 .solo-movil{color:var(--sabio)}
-  .flecha-2 .etiqueta{border-color:var(--sombra);background:var(--sombra-soft)}
-  .flecha-2 .etiqueta strong{color:var(--sombra)}
-  .flecha-2 svg line{stroke:var(--sombra)}
-  .flecha-2 svg marker path{fill:var(--sombra)}
-  .flecha-2 .solo-movil{color:var(--sombra)}
-  .flecha-3 .etiqueta{border-color:var(--transf);background:var(--transf-soft)}
-  .flecha-3 .etiqueta strong{color:var(--transf)}
-  .flecha-3 svg line{stroke:var(--transf)}
-  .flecha-3 svg marker path{fill:var(--transf)}
-  .flecha-3 .solo-movil{color:var(--transf)}
   .flecha-1{grid-column:1/-1;position:relative;height:118px}
   .flecha-1 svg{position:absolute;inset:0;width:100%;height:100%}
   .flecha-1 .etiqueta{position:absolute;top:50%;left:calc(50% + 22px);transform:translateY(-50%);max-width:310px}
@@ -130,27 +77,6 @@
   .ficha.flash{outline:3px solid var(--gold);outline-offset:3px}
   .ficha h2{font-family:"Newsreader",Georgia,serif;font-size:1.32rem;line-height:1.2;font-weight:700;color:var(--blue);margin:0 0 8px;padding-bottom:10px;border-bottom:1.5px solid var(--blue)}
   .ficha h2 .hist{font-family:"Archivo",sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:5px}
-  /* Ficha de cada pieza con su color: borde, título, etiquetas y destello */
-  .ficha[data-c="detec"]{border-color:var(--detec)}
-  .ficha[data-c="detec"] h2{color:var(--detec);border-bottom-color:var(--detec)}
-  .ficha[data-c="detec"] h2 .hist{color:var(--detec)}
-  .ficha[data-c="detec"] .campo dt{color:var(--detec)}
-  .ficha[data-c="detec"].flash{outline-color:var(--detec)}
-  .ficha[data-c="sabio"]{border-color:var(--sabio)}
-  .ficha[data-c="sabio"] h2{color:var(--sabio);border-bottom-color:var(--sabio)}
-  .ficha[data-c="sabio"] h2 .hist{color:var(--sabio)}
-  .ficha[data-c="sabio"] .campo dt{color:var(--sabio)}
-  .ficha[data-c="sabio"].flash{outline-color:var(--sabio)}
-  .ficha[data-c="sombra"]{border-color:var(--sombra)}
-  .ficha[data-c="sombra"] h2{color:var(--sombra);border-bottom-color:var(--sombra)}
-  .ficha[data-c="sombra"] h2 .hist{color:var(--sombra)}
-  .ficha[data-c="sombra"] .campo dt{color:var(--sombra)}
-  .ficha[data-c="sombra"].flash{outline-color:var(--sombra)}
-  .ficha[data-c="transf"]{border-color:var(--transf)}
-  .ficha[data-c="transf"] h2{color:var(--transf);border-bottom-color:var(--transf)}
-  .ficha[data-c="transf"] h2 .hist{color:var(--transf)}
-  .ficha[data-c="transf"] .campo dt{color:var(--transf)}
-  .ficha[data-c="transf"].flash{outline-color:var(--transf)}
   .ficha dl{margin:0}
   .campo{display:grid;grid-template-columns:235px 1fr;column-gap:18px;padding:10px 0;border-bottom:1px solid var(--line)}
   .campo:last-child{border-bottom:none}
@@ -160,6 +86,13 @@
   .campo dd ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
   .campo dd .canon{font-family:"Newsreader",Georgia,serif;font-size:1.12rem;line-height:1.45;color:var(--ink)}
   .campo dd .canon strong{color:var(--blue)}
+
+  /* Letras de la bandera en todo el documento: títulos en azul, etiquetas y acentos en rojo */
+  .ficha h2{border-bottom-color:var(--red)}
+  .ficha .campo dt{color:var(--red)}
+  .campo dd .canon strong{color:var(--red)}
+  .lienzo-nota strong{color:var(--red)}
+  .kicker{color:var(--red)}
 
   /* ---------- Pie ---------- */
   footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:.84rem;color:var(--ink-faint)}
@@ -195,7 +128,7 @@
   <!-- ================= EL ESQUEMA ================= -->
   <section class="lienzo" aria-label="Mapa del mundo: el mundo en el centro y las tres piezas alrededor, con una flecha de entrada por audiencia">
 
-    <a class="pieza pieza-1" data-c="sabio" href="#ficha-pieza-1">
+    <a class="pieza pieza-1" href="#ficha-pieza-1">
       <p class="num"><i aria-hidden="true"></i>Pieza 1 · Web interactiva</p>
       <h2>Los que no nacen y los que envejecen</h2>
       <p class="desc">La pieza de profundidad: la balanza de nacimientos y defunciones, el mapa de envejecimiento de las 16 provincias y la cuenta hecha en la propia familia. <strong>71.358 nacimientos frente a 128.098 defunciones</strong> en 2024; el 25,7&nbsp;% tiene 60 años o más.</p>
@@ -207,10 +140,10 @@
       <svg viewBox="0 0 100 118" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <marker id="punta1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#472C3B"></path>
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#002A8F"></path>
           </marker>
         </defs>
-        <line x1="50" y1="2" x2="50" y2="110" stroke="#472C3B" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#punta1)"></line>
+        <line x1="50" y1="2" x2="50" y2="110" stroke="#002A8F" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#punta1)"></line>
       </svg>
       <span class="solo-movil" aria-hidden="true">↓</span>
       <div class="etiqueta">
@@ -229,10 +162,10 @@
       <svg viewBox="0 0 100 132" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <marker id="punta2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#074461"></path>
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#002A8F"></path>
           </marker>
         </defs>
-        <line x1="30" y1="126" x2="88" y2="10" stroke="#074461" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#punta2)"></line>
+        <line x1="30" y1="126" x2="88" y2="10" stroke="#002A8F" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#punta2)"></line>
       </svg>
       <span class="solo-movil" aria-hidden="true">↑</span>
       <div class="etiqueta">
@@ -245,10 +178,10 @@
       <svg viewBox="0 0 100 132" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <marker id="punta3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#24503C"></path>
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#002A8F"></path>
           </marker>
         </defs>
-        <line x1="70" y1="126" x2="12" y2="10" stroke="#24503C" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#punta3)"></line>
+        <line x1="70" y1="126" x2="12" y2="10" stroke="#002A8F" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#punta3)"></line>
       </svg>
       <span class="solo-movil" aria-hidden="true">↑</span>
       <div class="etiqueta">
@@ -257,7 +190,7 @@
       </div>
     </div>
 
-    <a class="pieza pieza-2" data-c="sombra" href="#ficha-pieza-2">
+    <a class="pieza pieza-2" href="#ficha-pieza-2">
       <p class="num"><i aria-hidden="true"></i>Pieza 2 · Tarjetas de WhatsApp</p>
       <h2>Las playas que se quedaron esperando</h2>
       <p class="desc">Tres tarjetas cuadradas, todas de una misma historia: la del turismo que no vuelve. De <strong>4,6 millones de visitantes en 2018 a 2,2 millones en 2024</strong>: menos de la mitad, un <strong>−48&nbsp;%</strong> frente a 2019.</p>
@@ -265,7 +198,7 @@
       <p class="ver">Ver su ficha ↓</p>
     </a>
 
-    <a class="pieza pieza-3" data-c="transf" href="#ficha-pieza-3">
+    <a class="pieza pieza-3" href="#ficha-pieza-3">
       <p class="num"><i aria-hidden="true"></i>Pieza 3 · Reel</p>
       <h2>Los que se quedaron y emprendieron</h2>
       <p class="desc">La pieza breve y visual: los que se quedaron y abrieron un negocio. De <strong>0 mipymes en septiembre de 2021 a 9.550 en marzo de 2025</strong>; 262.000 trabajadores en total.</p>
@@ -314,7 +247,7 @@
       </dl>
     </section>
 
-    <section class="ficha" data-c="sabio" id="ficha-pieza-1" aria-label="Ficha Pieza 1: Web interactiva, los que no nacen y los que envejecen">
+    <section class="ficha" id="ficha-pieza-1" aria-label="Ficha Pieza 1: Web interactiva, los que no nacen y los que envejecen">
       <h2><span class="hist">Historia 2 de 5 · El Sabio</span>Pieza 1 · Los que no nacen y los que envejecen</h2>
       <dl>
         <div class="campo">
@@ -340,7 +273,7 @@
       </dl>
     </section>
 
-    <section class="ficha" data-c="sombra" id="ficha-pieza-2" aria-label="Ficha Pieza 2: Tarjetas de WhatsApp, las playas que se quedaron esperando">
+    <section class="ficha" id="ficha-pieza-2" aria-label="Ficha Pieza 2: Tarjetas de WhatsApp, las playas que se quedaron esperando">
       <h2><span class="hist">Historia 5 de 5 · La Sombra</span>Pieza 2 · Las playas que se quedaron esperando</h2>
       <dl>
         <div class="campo">
@@ -366,7 +299,7 @@
       </dl>
     </section>
 
-    <section class="ficha" data-c="transf" id="ficha-pieza-3" aria-label="Ficha Pieza 3: Reel, los que se quedaron y emprendieron">
+    <section class="ficha" id="ficha-pieza-3" aria-label="Ficha Pieza 3: Reel, los que se quedaron y emprendieron">
       <h2><span class="hist">Historia 4 de 5 · La Transformación</span>Pieza 3 · Los que se quedaron y emprendieron</h2>
       <dl>
         <div class="campo">
