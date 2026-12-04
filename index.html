@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un país que cambia — Proyecto transmedia</title>
+<style>
+  :root { --azul: #074461; --azul-claro: #199ED9; --dorado: #B8860B; --fondo: #FFFDF8; --texto: #1F2A33; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--fondo); color: var(--texto); font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 48px 20px 32px; }
+  header { text-align: center; max-width: 640px; }
+  .serie { font-family: Arial, Helvetica, sans-serif; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--dorado); margin-bottom: 14px; }
+  h1 { font-size: 44px; line-height: 1.1; color: var(--azul); font-weight: 700; }
+  .sub { margin-top: 16px; font-size: 18px; line-height: 1.55; color: #3D5A68; }
+  .sub a { color: var(--azul); }
+  main { width: 100%; max-width: 640px; margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+  a.pieza { display: block; text-decoration: none; border: 1px solid #D8E4EA; border-left: 6px solid var(--azul); background: #fff; border-radius: 10px; padding: 20px 22px; transition: transform .15s ease, box-shadow .15s ease; }
+  a.pieza:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(7, 68, 97, .12); }
+  a.pieza .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--dorado); margin-bottom: 6px; }
+  a.pieza h2 { font-size: 24px; line-height: 1.25; color: var(--azul); }
+  a.pieza p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: #3D5A68; }
+  footer { margin-top: 44px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #7A8A94; text-align: center; }
+  @media (max-width: 560px) { h1 { font-size: 34px; } a.pieza h2 { font-size: 21px; } }
+</style>
+</head>
+<body>
+<header>
+  <p class="serie">Serie · Un país que cambia</p>
+  <h1>Un país que cambia</h1>
+  <p class="sub">Proyecto transmedia de Comunicación en Ciencia de Datos, basado en las cinco historias de <a href="https://github.com/Dagmaryy/Un-pais-que-cambia">Dagmaryy/Un-pais-que-cambia</a>.</p>
+</header>
+<main>
+  <a class="pieza" href="piezas/web-envejecimiento.html">
+    <p class="kicker">Pieza 1 · Web interactiva · Historia 2</p>
+    <h2>Los que no nacen y los que envejecen</h2>
+    <p>La balanza de nacimientos y defunciones, el mapa del envejecimiento por provincias y la cuenta en tu propia familia.</p>
+  </a>
+  <a class="pieza" href="piezas/tarjetas-turismo.html">
+    <p class="kicker">Pieza 2 · Tarjetas · Historia 5</p>
+    <h2>El turismo en Cuba, con cifras</h2>
+    <p>De 4,6 millones de visitantes en 2018 a 2,2 millones en 2024: la caída, los que sí vienen y lo que se pierde con cada avión vacío.</p>
+  </a>
+  <a class="pieza" href="piezas/mapa-del-mundo.html">
+    <p class="kicker">Pieza 3 · Mapa del mundo</p>
+    <h2>Un país que cambia de motor</h2>
+    <p>Cómo se conectan las tres piezas: el país envejece, el motor viejo se apaga y un motor nuevo arranca.</p>
+  </a>
+</main>
+<footer>Un país que cambia · Comunicación en Ciencia de Datos</footer>
+</body>
+</html>
