@@ -68,7 +68,6 @@ Los datos en formato CSV están en la carpeta [`datos/`](datos/), con su registr
 - Las tres piezas cubren las historias 2, 4 y 5. Las historias 1 (mujeres en la ciencia) y 3 (emigración) no entran en estas piezas.
 - La web no tiene analítica instalada, así que no hay cifras de visitas que reportar.
 - El alcance de la campaña fue pequeño: del 4 al 7 de diciembre de 2026, el reel tuvo 189 visualizaciones y las tarjetas 57 en Instagram.
-- El afiche no se realizó por falta de tiempo.
 
 ## Autora
 
