@@ -36,6 +36,9 @@ El [mapa del mundo](piezas/mapa-del-mundo.html) es el esquema que une las piezas
 ├── README.md
 ├── index.html
 ├── Informe_Resultados_Campana_Un_pais_que_cambia.pdf
+├── datos/
+│   ├── README.md
+│   └── csv/
 ├── piezas/
 │   ├── web-envejecimiento.html
 │   ├── tarjetas-turismo.html
@@ -46,6 +49,8 @@ El [mapa del mundo](piezas/mapa-del-mundo.html) es el esquema que une las piezas
 Las piezas del proyecto transmedia anterior, basado en el Proyecto ICD (mercado de vehículos ligeros en La Habana: 1,200 anuncios de Revolico y 30 entrevistas, sep.–oct. 2026), están archivadas sin cambios en la carpeta [`archivados/`](archivados/).
 
 ## Fuentes
+
+Los datos en formato CSV están en la carpeta [`datos/`](datos/), con su registro de fuentes en [`datos/csv/fuentes.csv`](datos/csv/fuentes.csv).
 
 - ONEI, Anuario Demográfico de Cuba 2024.
 - ONEI, *El envejecimiento de la población. Cuba y sus territorios 2024*.
