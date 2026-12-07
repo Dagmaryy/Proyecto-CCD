@@ -1,6 +1,6 @@
-# Datos de la serie Un país que cambia
+# Datos del proyecto
 
-Base de datos de las cinco historias. Cada cifra que aparece en los PDF debe poder rastrearse hasta una fila de estos CSV y, desde ahí, hasta su fuente en `csv/fuentes.csv`.
+Datos de las tres piezas del proyecto (historias 2, 4 y 5). Cada cifra que aparece en las piezas debe poder rastrearse hasta una fila de estos CSV y, desde ahí, hasta su fuente en `csv/fuentes.csv`.
 
 ## Estructura
 
@@ -10,9 +10,7 @@ Base de datos de las cinco historias. Cada cifra que aparece en los PDF debe pod
 ## Archivos
 
 - `envejecimiento_provincias.csv` — grado de envejecimiento (% de población de 60 años o más) por provincia, serie completa 2017-2024 de la tabla 3 del informe de la ONEI, más la media nacional de 2015 y 2024. Nota del informe: a partir de 2021 los datos corresponden a la población efectiva.
-- `ciencia_mujeres.csv` — indicadores de la historia 1 (Academia de Ciencias, comparaciones UNESCO, fuerza laboral).
 - `poblacion_serie.csv` — población al cierre de 2016, 2020, 2023 y 2024, con el tipo de población declarado en cada fila (residente o efectiva). No mezclar ambos tipos sin avisar: es el error que la historia 3 debe evitar en su gráfico.
-- `componentes_2024.csv` — nacimientos, defunciones y saldo migratorio de 2024. La suma cuadra: 10.055.968 + 71.358 − 128.098 − 251.221 = 9.748.007.
 - `turismo_visitantes.csv` y `turismo_extra.csv` — serie de visitantes y datos de mercados emisores.
 - `demografia_2024.csv` — nacimientos, defunciones, fecundidad, dependencia y extremos municipales.
 - `mipymes.csv` — conteos del registro del MEP, distribución sectorial, empleo y perfil de los socios.
