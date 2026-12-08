@@ -66,7 +66,7 @@ Los datos en formato CSV están en la carpeta [`datos/`](datos/), con su registr
 ## Limitaciones
 
 - Las tres piezas cubren las historias 2, 4 y 5. Las historias 1 (mujeres en la ciencia) y 3 (emigración) no entran en estas piezas.
-- La web no tiene analítica instalada, así que no hay cifras de visitas que reportar.
+- La web tiene Google Analytics 4 instalado desde el 7 de diciembre de 2026, así que las visitas se cuentan desde esa fecha.
 - El alcance de la campaña fue pequeño: del 4 al 7 de diciembre de 2026, el reel tuvo 189 visualizaciones y las tarjetas 57 en Instagram.
 
 ## Autora
